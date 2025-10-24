@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Petualangan Nabi Kecil – Masa Kanak-Kanak Nabi Muhammad ﷺ</title>
+  <style>
+    :root{
+      --bg1:#0b0f1a; --bg2:#0f172a; --glass:rgba(255,255,255,.06); --stroke:rgba(255,255,255,.12);
+      --accent:#facc15; --accent2:#f97316; --text:#fff; --muted:#e5e7ebcc; --ok:#22c55e; --warn:#ef4444;
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica,Arial;color:var(--text);
+      background:radial-gradient(1200px 600px at 10% -10%, #1f2937 0%, transparent 60%),
+                 radial-gradient(900px 500px at 100% 0%, #f9731633 0%, transparent 60%),
+                 linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);
+      background-attachment:fixed;}
+    .container{max-width:960px;margin:0 auto;padding:24px}
+    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+    .logo{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#1f2937;box-shadow:var(--shadow)}
+    h1{margin:0;font-size:clamp(22px,3vw,28px)}
+    .tag{color:var(--muted);font-size:14px}
+    .btn{cursor:pointer;border:0;padding:10px 16px;border-radius:12px;font-weight:700;color:#111;transition:.2s;background:linear-gradient(135deg,var(--accent),var(--accent2));}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+    .card{background:var(--glass);border:1px solid var(--stroke);border-radius:20px;padding:20px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+    .scene{position:relative;height:240px;background:linear-gradient(180deg,#1e3a8a,#0b1220);border-radius:16px;margin-bottom:16px;overflow:hidden}
+    .ground{position:absolute;bottom:0;left:0;right:0;height:60px;background:#065f46}
+    .hero{position:absolute;bottom:60px;left:16px;width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;box-shadow:var(--shadow)}
+    .flag{position:absolute;bottom:60px;right:20px;width:40px;height:40px;background:rgba(255,255,255,.1);border-radius:10px;display:grid;place-items:center}
+    .progress{height:8px;background:#0b1220;border-radius:999px;overflow:hidden;margin-top:12px}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+    .question{font-size:20px;margin:16px 0}
+    .choices{display:grid;gap:10px}
+    .choice{padding:12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--stroke);cursor:pointer;color:#fff;transition:.2s}
+    .choice:hover{background:rgba(255,255,255,.1)}
+    .choice.correct{background:#052e16;border-color:var(--ok)}
+    .choice.wrong{background:#2a0f10;border-color:var(--warn)}
+    .answered .choice{pointer-events:none}
+    .emoji{font-size:28px;margin-top:8px}
+    .fact{color:var(--muted);font-size:14px;margin-top:6px}
+  </style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div style="display:flex;align-items:center;gap:12px"><div class="logo">SKI</div>
+  <div><h1>Petualangan Nabi Kecil – Masa Kanak-Kanak ﷺ</h1><div class="tag">Kelas 3 SD · Teladan Sejak Dini</div></div></div>
+  <button class="btn" id="btnStart">Mulai</button>
+</header>
+<div class="card">
+  <div class="scene">
+    <div class="hero" id="hero">👣</div>
+    <div class="flag">🏁</div>
+    <div class="ground"></div>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="question" id="question">Klik 'Mulai' untuk memulai petualangan Nabi kecil!</div>
+  <div class="choices" id="choices"></div>
+  <div class="emoji" id="emoji"></div>
+  <div class="fact" id="fact"></div>
+</div>
+</div>
+<script>
+const QUESTIONS=[
+ {q:"Siapa ibu Nabi Muhammad ﷺ?",choices:["Aminah binti Wahb","Halimah as-Sa’diyah","Khadijah binti Khuwailid"],answer:0,fact:"Ibu Nabi bernama Aminah binti Wahb, wanita salehah dari Bani Zuhrah."},
+ {q:"Siapa yang menyusui Nabi selain ibunya?",choices:["Halimah as-Sa’diyah","Asma binti Abu Bakar","Fatimah"],answer:0,fact:"Halimah as-Sa’diyah adalah ibu susu Nabi dari Bani Sa’d."},
+ {q:"Ayah Nabi Muhammad ﷺ bernama…",choices:["Abdullah bin Abdul Muthalib","Abu Thalib","Abu Lahab"],answer:0,fact:"Ayah beliau bernama Abdullah bin Abdul Muthalib, wafat sebelum Nabi lahir."},
+ {q:"Kakek Nabi yang merawat beliau bernama…",choices:["Abdul Muthalib","Abbas","Hamzah"],answer:0,fact:"Setelah ibunya wafat, Nabi dirawat oleh kakeknya, Abdul Muthalib."},
+ {q:"Dimana Nabi Muhammad ﷺ lahir?",choices:["Makkah","Madinah","Taif"],answer:0,fact:"Nabi lahir di kota Makkah, di daerah Bani Hasyim."},
+ {q:"Nabi lahir pada Tahun…",choices:["Tahun Gajah","Tahun Unta","Tahun Hujan"],answer:0,fact:"Disebut Tahun Gajah karena pasukan bergajah Abraha gagal menyerang Ka’bah."},
+ {q:"Apa sifat Nabi sejak kecil?",choices:["Jujur dan amanah","Suka berbohong","Pemarah"],answer:0,fact:"Sejak kecil beliau terkenal jujur dan dipercaya teman-temannya."},
+ {q:"Siapa paman yang merawat Nabi setelah kakeknya wafat?",choices:["Abu Thalib","Abu Lahab","Abbas"],answer:0,fact:"Abu Thalib merawat Nabi dengan penuh kasih sayang."}
+];
+let idx=0,score=0;
+const qEl=document.getElementById('question');
+const cEl=document.getElementById('choices');
+const fEl=document.getElementById('fact');
+const eEl=document.getElementById('emoji');
+const bar=document.getElementById('bar');
+const hero=document.getElementById('hero');
+
+function render(){
+ const q=QUESTIONS[idx];
+ qEl.textContent=q.q;
+ cEl.innerHTML=''; fEl.textContent=''; eEl.textContent='';
+ QUESTIONS[idx].choices.forEach((ch,i)=>{
+   const btn=document.createElement('div');
+   btn.className='choice';
+   btn.textContent=ch;
+   btn.onclick=()=>select(i,btn);
+   cEl.appendChild(btn);
+ });
+ bar.style.width=`${(idx/QUESTIONS.length)*100}%`;
+ moveHero(idx/QUESTIONS.length);
+}
+function select(i,btn){
+ const q=QUESTIONS[idx];
+ cEl.classList.add('answered');
+ [...cEl.children].forEach(b=>{
+   if(b.textContent===q.choices[q.answer]) b.classList.add('correct');
+   else if(b===btn) b.classList.add('wrong');
+ });
+ if(i===q.answer){score+=10;eEl.textContent='😊';}
+ else eEl.textContent='😟';
+ fEl.textContent='Fakta: '+q.fact;
+ setTimeout(()=>{idx++;if(idx<QUESTIONS.length)render();else finish();},1500);
+}
+function moveHero(p){hero.style.left=16+p*(document.querySelector('.scene').clientWidth-100)+'px';}
+function finish(){
+ qEl.textContent=`Petualangan selesai! Skor kamu ${score} dari ${QUESTIONS.length*10}.`;
+ cEl.innerHTML=''; eEl.textContent='🎉'; fEl.textContent='Hebat! Kamu mengenal masa kecil Nabi Muhammad ﷺ.';
+ bar.style.width='100%'; moveHero(1);
+}
+document.getElementById('btnStart').onclick=()=>{idx=0;score=0;render();};
+</script>
+</body>
+</html>
